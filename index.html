@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TKA Kelas 6 SD/MI 2025/2026 - Platform Pembelajaran Lengkap</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #7209b7;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --math: #2a9d8f;
+            --indonesia: #e63946;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --radius: 15px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--radius);
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--success), var(--warning));
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .year-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(114, 9, 183, 0.3);
+        }
+
+        /* NAVIGATION */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 15px 30px;
+            background: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .tab-btn:hover:not(.active) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CARD STYLES */
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .card-title i {
+            font-size: 1.5rem;
+        }
+
+        /* MATERI SECTION */
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border-top: 5px solid;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .subject-card.math {
+            border-color: var(--math);
+        }
+
+        .subject-card.indonesia {
+            border-color: var(--indonesia);
+        }
+
+        .subject-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .subject-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .math .subject-icon {
+            background: linear-gradient(135deg, var(--math), #1a936f);
+        }
+
+        .indonesia .subject-icon {
+            background: linear-gradient(135deg, var(--indonesia), #d62828);
+        }
+
+        .subject-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .subject-desc {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .topic-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .topic-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+        }
+
+        .topic-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .topic-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topic-desc {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* PEMAHAMAN SECTION */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .concept-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--accent);
+        }
+
+        .concept-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .concept-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .concept-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .explanation {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .example-box {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px dashed var(--warning);
+        }
+
+        .example-title {
+            color: var(--warning);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-box {
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid var(--success);
+        }
+
+        .tip-title {
+            color: var(--success);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* SOAL SECTION */
+        .question-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .question-number {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: #f0f4ff;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+
+        .subject-tag {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .subject-tag.math {
+            background: var(--math);
+        }
+
+        .subject-tag.indonesia {
+            background: var(--indonesia);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-family: 'Roboto Slab', serif;
+        }
+
+        .options-container {
+            margin-bottom: 30px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 18px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #e3f2fd;
+            border-color: var(--primary);
+        }
+
+        .option.correct {
+            background: #e8f5e9;
+            border-color: var(--math);
+        }
+
+        .option.incorrect {
+            background: #ffebee;
+            border-color: var(--indonesia);
+        }
+
+        .option-label {
+            width: 40px;
+            height: 40px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-weight: 600;
+            color: #666;
+            flex-shrink: 0;
+        }
+
+        .option.selected .option-label {
+            background: var(--primary);
+            color: white;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 1.1rem;
+        }
+
+        .explanation-box {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border-left: 4px solid var(--accent);
+            display: none;
+        }
+
+        .explanation-box.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .explanation-title {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .nav-btn {
+            padding: 15px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.3);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* SCORE SECTION */
+        .score-container {
+            text-align: center;
+            padding: 50px 30px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0 auto 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 15px 35px rgba(67, 97, 238, 0.3);
+        }
+
+        .score-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .score-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .score-item {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .score-item-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .score-item-label {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .restart-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--accent), var(--warning));
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(242, 100, 48, 0.3);
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: linear-gradient(135deg, var(--secondary), var(--dark));
+            color: white;
+            border-radius: var(--radius);
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .header h2 { font-size: 1.2rem; }
+            .tab-btn { padding: 12px 20px; font-size: 1rem; }
+            .subject-grid { grid-template-columns: 1fr; }
+            .concept-grid { grid-template-columns: 1fr; }
+            .score-circle { width: 150px; height: 150px; }
+            .score-value { font-size: 2.5rem; }
+            .navigation-buttons { flex-direction: column; gap: 15px; }
+            .nav-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>Tes Kemampuan Akademik (TKA)</h1>
+            <h2>Kelas 6 SD/MI Tahun Ajaran 2025/2026</h2>
+            <div class="year-badge">
+                <i class="fas fa-calendar-alt"></i> Persiapan Menuju Kelas 7
+            </div>
+        </header>
+
+        <!-- NAVIGATION TABS -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="materi">
+                <i class="fas fa-book-open"></i> Materi Pokok
+            </button>
+            <button class="tab-btn" data-tab="pemahaman">
+                <i class="fas fa-lightbulb"></i> Pemahaman Konsep
+            </button>
+            <button class="tab-btn" data-tab="latihan">
+                <i class="fas fa-pen-fancy"></i> Latihan Soal
+            </button>
+            <button class="tab-btn" data-tab="nilai">
+                <i class="fas fa-chart-bar"></i> Hasil & Nilai
+            </button>
+        </div>
+
+        <!-- MATERI POKOK SECTION -->
+        <div id="materi" class="tab-content active">
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-graduation-cap"></i> Kerangka Asesmen Kurikulum Merdeka
+                </h2>
+                <p style="font-size: 1.1rem; margin-bottom: 25px; color: #555;">
+                    TKA mengukur kemampuan berpikir tingkat tinggi, bukan sekadar hafalan. 
+                    Fokus pada pemahaman konsep dan penerapan dalam situasi baru.
+                </p>
+            </div>
+
+            <div class="subject-grid">
+                <!-- MATEMATIKA CARD -->
+                <div class="subject-card math">
+                    <div class="subject-header">
+                        <div class="subject-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div>
+                            <h3 class="subject-name">Matematika</h3>
+                            <p class="subject-desc">Numerasi & Logika Matematika</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="topic-list">
+                        <li class="topic-item">
+                            <div class="topic-title">
+                                <i class="fas fa-sort-numeric-up"></i> Bilangan Rasional
+                            </div>
+                            <div class="topic-desc">
+                                Operasi hitung bilangan bulat, pecahan, desimal, KPK dan FPB.
+                                Contoh: ¾ + ½ = ?, FPB dari 24 dan 36 = ?
+                            </div>
+                        </li>
+                        <li class="topic-item">
+                            <div class="topic-title">
+                                <i class="fas fa-shapes"></i> Geometri & Pengukuran
+                            </div>
+                            <div class="topic-desc">
+                                Bangun datar & ruang, luas, keliling, volume.
+                                Contoh: Luas segitiga dengan alas 8 cm dan tinggi 6 cm.
+                            </div>
+                        </li>
+                        <li class="topic-item">
+                            <div class="topic-title">
+                                <i class="fas fa-chart-bar"></i> Analisis Data
+                            </div>
+                            <div class="topic-desc">
+                                Membaca grafik, tabel, diagram, dan peluang sederhana.
+                                Contoh: Menentukan rata-rata dari data dalam tabel.
+                            </div>
+                        </li>
+                        <li class="topic-item">
+                            <div class="topic-title">
+                                <i class="fas fa-balance-scale"></i> Rasio & Perbandingan
+                            </div>
+                            <div class="topic-desc">
+                                Skala, perbandingan senilai dan berbalik nilai.
+                                Contoh: Skala peta 1:100.000, jarak sebenarnya?
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- BAHASA INDONESIA CARD -->
+                <div class="subject-card indonesia">
+                    <div class="subject-header">
+                        <div class="subject-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div>
+                            <h3 class="subject-name">Bahasa Indonesia</h3>
+                            <p class="subject-desc">Literasi Membaca & Analisis Teks</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="topic-list">
+                        <li class="topic-item">
+                            <div class="topic-title">
+                                <i class="fas fa-search"></i> Pemahaman Teks
+                            </div>
+                            <div class="topic-desc">
+                                Menemukan informasi tersurat (langsung) dan tersirat (tersembunyi).
+                                Contoh: Apa tujuan penulis dalam paragraf tersebut?
+                            </div>
+                        </li>
+                        <li class="topic-item">
+                            <div class="topic-title">
+                                <i class="fas fa-brain"></i> Menyimpulkan & Mengevaluasi
+                            </div>
+                            <div class="topic-desc">
+                                Mengidentifikasi ide pokok, menyimpulkan isi, menilai informasi.
+                                Contoh: Simpulan yang tepat berdasarkan teks adalah...
+                            </div>
+                        </li>
+                        <li class="topic-item">
+                            <div class="topic-title">
+                                <i class="fas fa-edit"></i> Struktur Bahasa
+                            </div>
+                            <div class="topic-desc">
+                                Kalimat efektif, penyusunan paragraf, ejaan yang benar.
+                                Contoh: Perbaikan kalimat yang tidak efektif.
+                            </div>
+                        </li>
+                        <li class="topic-item">
+                            <div class="topic-title">
+                                <i class="fas fa-comments"></i> Konteks Komunikasi
+                            </div>
+                            <div class="topic-desc">
+                                Memahami maksud dalam percakapan, pesan tersirat.
+                                Contoh: Apa maksud pernyataan dalam dialog?
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-trophy"></i> Tips Sukses TKA
+                </h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <div style="padding: 20px; background: #e8f4fc; border-radius: 12px;">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">
+                            <i class="fas fa-clock"></i> Manajemen Waktu
+                        </h4>
+                        <p>Alokasikan waktu: 2 menit per soal, sisa waktu untuk review</p>
+                    </div>
+                    <div style="padding: 20px; background: #f0f9f0; border-radius: 12px;">
+                        <h4 style="color: var(--math); margin-bottom: 10px;">
+                            <i class="fas fa-check-circle"></i> Baca Soal Hati-hati
+                        </h4>
+                        <p>Garisbawahi kata kunci, perhatikan pertanyaan negatif</p>
+                    </div>
+                    <div style="padding: 20px; background: #fff4e6; border-radius: 12px;">
+                        <h4 style="color: var(--warning); margin-bottom: 10px;">
+                            <i class="fas fa-eraser"></i> Kerjakan yang Mudah Dulu
+                        </h4>
+                        <p>Tandai soal sulit, kerjakan nanti setelah semua selesai</p>
+                    </div>
+                    <div style="padding: 20px; background: #f9e6ff; border-radius: 12px;">
+                        <h4 style="color: var(--accent); margin-bottom: 10px;">
+                            <i class="fas fa-redo"></i> Periksa Kembali
+                        </h4>
+                        <p>Gunakan sisa waktu untuk memeriksa jawaban</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PEMAHAMAN KONSEP SECTION -->
+        <div id="pemahaman" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-brain"></i> Pemahaman Konsep Mendalam
+                </h2>
+                <p style="font-size: 1.1rem; margin-bottom: 25px; color: #555;">
+                    Pelajari konsep dasar sebelum mengerjakan soal. Pemahaman yang baik 
+                    memudahkan dalam menyelesaikan berbagai jenis soal.
+                </p>
+            </div>
+
+            <div class="concept-grid">
+                <!-- KONSEP MATEMATIKA -->
+                <div class="concept-card">
+                    <div class="concept-header">
+                        <div class="concept-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3 class="concept-title">Bilangan Pecahan</h3>
+                    </div>
+                    
+                    <div class="explanation">
+                        <p><strong>Apa itu pecahan?</strong> Bagian dari keseluruhan yang sama besar.</p>
+                        <p><strong>Contoh:</strong> ¾ artinya 3 bagian dari 4 bagian sama besar.</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <div class="example-title">
+                            <i class="fas fa-lightbulb"></i> Cara Penjumlahan Pecahan
+                        </div>
+                        <p><strong>Penyebut sama:</strong> Jumlahkan pembilang, penyebut tetap</p>
+                        <p>⅓ + ⅓ = ²/₃</p>
+                        <p><strong>Penyebut beda:</strong> Samakan penyebut dengan KPK</p>
+                        <p>½ + ⅓ = ³/₆ + ²/₆ = ⁵/₆</p>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <div class="tip-title">
+                            <i class="fas fa-star"></i> Tips Cepat
+                        </div>
+                        <p>Untuk KPK: Kalikan semua faktor prima dengan pangkat tertinggi</p>
+                        <p>12 = 2² × 3<br>18 = 2 × 3²<br>KPK = 2² × 3² = 36</p>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-header">
+                        <div class="concept-icon">
+                            <i class="fas fa-shapes"></i>
+                        </div>
+                        <h3 class="concept-title">Geometri: Luas & Keliling</h3>
+                    </div>
+                    
+                    <div class="explanation">
+                        <p><strong>Luas:</strong> Ukuran bidang (satuan persegi: cm², m²)</p>
+                        <p><strong>Keliling:</strong> Panjang garis pembatas (satuan panjang: cm, m)</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <div class="example-title">
+                            <i class="fas fa-ruler-combined"></i> Rumus Penting
+                        </div>
+                        <p><strong>Persegi:</strong><br>
+                        Luas = sisi × sisi<br>
+                        Keliling = 4 × sisi</p>
+                        <p><strong>Segitiga:</strong><br>
+                        Luas = ½ × alas × tinggi</p>
+                        <p><strong>Lingkaran:</strong><br>
+                        Luas = π × r²<br>
+                        Keliling = 2 × π × r</p>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <div class="tip-title">
+                            <i class="fas fa-lightbulb"></i> Ingat π
+                        </div>
+                        <p>π ≈ 3,14 atau ²²/₇</p>
+                        <p>Gunakan 3,14 untuk perhitungan desimal</p>
+                        <p>Gunakan ²²/₇ jika jari-jari kelipatan 7</p>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-header">
+                        <div class="concept-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="concept-title">Analisis Data</h3>
+                    </div>
+                    
+                    <div class="explanation">
+                        <p><strong>Data:</strong> Kumpulan informasi/fakta</p>
+                        <p><strong>Rata-rata:</strong> Jumlah semua data ÷ banyak data</p>
+                        <p><strong>Modus:</strong> Data yang paling sering muncul</p>
+                        <p><strong>Median:</strong> Data tengah setelah diurutkan</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <div class="example-title">
+                            <i class="fas fa-table"></i> Contoh Perhitungan
+                        </div>
+                        <p>Data nilai: 70, 80, 85, 90, 85</p>
+                        <p><strong>Rata-rata:</strong> (70+80+85+90+85) ÷ 5 = 82</p>
+                        <p><strong>Modus:</strong> 85 (muncul 2 kali)</p>
+                        <p><strong>Median:</strong> 85 (data tengah)</p>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <div class="tip-title">
+                            <i class="fas fa-sort-amount-up"></i> Cara Cari Median
+                        </div>
+                        <p>1. Urutkan data dari terkecil ke terbesar</p>
+                        <p>2. Jika jumlah data ganjil: ambil data tengah</p>
+                        <p>3. Jika jumlah data genap: rata-rata dua data tengah</p>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-header">
+                        <div class="concept-icon">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        <h3 class="concept-title">Pemahaman Bacaan</h3>
+                    </div>
+                    
+                    <div class="explanation">
+                        <p><strong>Ide Pokok:</strong> Gagasan utama paragraf</p>
+                        <p><strong>Informasi Tersurat:</strong> Tertulis jelas dalam teks</p>
+                        <p><strong>Informasi Tersirat:</strong> Tidak tertulis, tapi bisa disimpulkan</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <div class="example-title">
+                            <i class="fas fa-search"></i> Cara Mencari Ide Pokok
+                        </div>
+                        <p>1. Baca seluruh paragraf dengan teliti</p>
+                        <p>2. Tanyakan: "Apa inti pembicaraan paragraf ini?"</p>
+                        <p>3. Biasanya ada di kalimat pertama atau terakhir</p>
+                        <p>4. Kalimat lain biasanya menjelaskan ide pokok</p>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <div class="tip-title">
+                            <i class="fas fa-highlighter"></i> Teknik Skimming
+                        </div>
+                        <p>1. Baca cepat untuk mendapatkan gambaran umum</p>
+                        <p>2. Perhatikan judul, subjudul, kalimat pertama paragraf</p>
+                        <p>3. Garisbawahi kata kunci penting</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LATIHAN SOAL SECTION -->
+        <div id="latihan" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-pen-fancy"></i> Latihan 40 Soal TKA
+                </h2>
+                <p style="font-size: 1.1rem; margin-bottom: 25px; color: #555;">
+                    Kerjakan soal dengan teliti. Setelah selesai, lihat pembahasan untuk 
+                    memahami konsep yang diujikan.
+                </p>
+                <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                    <div style="padding: 10px 20px; background: #f0f9f0; border-radius: 10px;">
+                        <strong>Soal:</strong> <span id="currentQuestion">1</span> / 40
+                    </div>
+                    <div style="padding: 10px 20px; background: #e8f4fc; border-radius: 10px;">
+                        <strong>Benar:</strong> <span id="scoreCorrect">0</span> soal
+                    </div>
+                    <div style="padding: 10px 20px; background: #fff4e6; border-radius: 10px;">
+                        <strong>Salah:</strong> <span id="scoreWrong">0</span> soal
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION CONTAINER (akan diisi oleh JavaScript) -->
+            <div id="questionContainer"></div>
+
+            <!-- NAVIGATION BUTTONS -->
+            <div class="navigation-buttons">
+                <button id="prevBtn" class="nav-btn" disabled>
+                    <i class="fas fa-arrow-left"></i> Soal Sebelumnya
+                </button>
+                <button id="submitBtn" class="nav-btn">
+                    <i class="fas fa-check-circle"></i> Periksa Jawaban
+                </button>
+                <button id="nextBtn" class="nav-btn">
+                    Soal Berikutnya <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- HASIL & NILAI SECTION -->
+        <div id="nilai" class="tab-content">
+            <div class="score-container">
+                <div class="score-circle">
+                    <div class="score-value" id="finalScore">0</div>
+                    <div class="score-label">Nilai Akhir</div>
+                </div>
+                
+                <h2 style="margin-bottom: 20px; color: var(--dark);">Hasil Evaluasi TKA</h2>
+                <p style="max-width: 600px; margin: 0 auto 30px; color: #666;">
+                    Berdasarkan performa Anda dalam latihan soal, berikut analisis kemampuan:
+                </p>
+                
+                <div class="score-details">
+                    <div class="score-item">
+                        <div class="score-item-value" id="mathScore">0</div>
+                        <div class="score-item-label">Matematika</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-item-value" id="indonesiaScore">0</div>
+                        <div class="score-item-label">Bahasa Indonesia</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-item-value" id="totalCorrect">0</div>
+                        <div class="score-item-label">Jawaban Benar</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-item-value" id="accuracy">0%</div>
+                        <div class="score-item-label">Tingkat Akurasi</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 12px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">
+                        <i class="fas fa-chart-line"></i> Rekomendasi Pembelajaran
+                    </h3>
+                    <div id="recommendation">
+                        Mulailah mengerjakan latihan soal untuk melihat rekomendasi
+                    </div>
+                </div>
+                
+                <button id="restartBtn" class="restart-btn">
+                    <i class="fas fa-redo"></i> Mulai Latihan Baru
+                </button>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p><strong>TKA Kelas 6 SD/MI 2025/2026</strong></p>
+            <p>Platform Pembelajaran Berbasis Kurikulum Merdeka</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Tentang TKA</a>
+                <a href="#" class="footer-link">Strategi Belajar</a>
+                <a href="#" class="footer-link">Kontak</a>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.7;">
+                © 2024 - Dikembangkan untuk Persiapan Akademik
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // ===============================
+        // DATA SOAL TKA - 40 SOAL
+        // ===============================
+        const questions = [
+            // MATEMATIKA - Bilangan (10 soal)
+            {
+                id: 1,
+                subject: 'math',
+                text: 'Hasil dari ¾ + ½ adalah...',
+                options: ['⁵/₄', '¹/₄', '¹/₂', '⁵/₆'],
+                correct: 0,
+                explanation: '¾ + ½ = ¾ + ²/₄ = ⁵/₄. Samakan penyebut dengan KPK dari 4 dan 2 yaitu 4.'
+            },
+            {
+                id: 2,
+                subject: 'math',
+                text: 'FPB dari 24 dan 36 adalah...',
+                options: ['6', '8', '12', '18'],
+                correct: 2,
+                explanation: 'Faktor 24: 1,2,3,4,6,8,12,24. Faktor 36: 1,2,3,4,6,9,12,18,36. FPB terbesar adalah 12.'
+            },
+            {
+                id: 3,
+                subject: 'math',
+                text: '0,75 + 0,25 = ...',
+                options: ['0,5', '1', '1,5', '1,75'],
+                correct: 1,
+                explanation: '0,75 + 0,25 = 1,00 atau 1.'
+            },
+            {
+                id: 4,
+                subject: 'math',
+                text: 'KPK dari 6 dan 8 adalah...',
+                options: ['12', '24', '36', '48'],
+                correct: 1,
+                explanation: 'Kelipatan 6: 6,12,18,24,30... Kelipatan 8: 8,16,24,32... KPK terkecil adalah 24.'
+            },
+            {
+                id: 5,
+                subject: 'math',
+                text: '²/₃ × ⁴/₅ = ...',
+                options: ['⁶/₁₅', '⁸/₁₅', '⁶/₈', '⁸/₈'],
+                correct: 1,
+                explanation: 'Perkalian pecahan: pembilang × pembilang, penyebut × penyebut. 2×4=8, 3×5=15.'
+            },
+            {
+                id: 6,
+                subject: 'math',
+                text: '7² + 3³ = ...',
+                options: ['58', '76', '85', '100'],
+                correct: 1,
+                explanation: '7² = 49, 3³ = 27. 49 + 27 = 76.'
+            },
+            {
+                id: 7,
+                subject: 'math',
+                text: '⁵/₆ - ¹/₃ = ...',
+                options: ['¹/₂', '⁵/₁₈', '¹/₃', '³/₆'],
+                correct: 0,
+                explanation: '⁵/₆ - ¹/₃ = ⁵/₆ - ²/₆ = ³/₆ = ¹/₂. Samakan penyebut dengan KPK 6 dan 3 yaitu 6.'
+            },
+            {
+                id: 8,
+                subject: 'math',
+                text: '25% dari 200 adalah...',
+                options: ['25', '50', '75', '100'],
+                correct: 1,
+                explanation: '25% = ¼. ¼ × 200 = 50.'
+            },
+            {
+                id: 9,
+                subject: 'math',
+                text: 'Hasil dari 4,8 ÷ 0,6 adalah...',
+                options: ['0,8', '8', '80', '0,08'],
+                correct: 1,
+                explanation: '4,8 ÷ 0,6 = 48 ÷ 6 = 8 (kalikan 10 untuk menghilangkan koma).'
+            },
+            {
+                id: 10,
+                subject: 'math',
+                text: 'Urutan dari terkecil: 0,3; ¼; 0,5; ⅓ adalah...',
+                options: ['¼, ⅓, 0,3, 0,5', '¼, 0,3, ⅓, 0,5', '0,3, ¼, ⅓, 0,5', '⅓, ¼, 0,3, 0,5'],
+                correct: 1,
+                explanation: 'Ubah ke desimal: ¼=0,25; ⅓≈0,33; 0,3; 0,5. Urutan: 0,25; 0,3; 0,33; 0,5.'
+            },
+            // MATEMATIKA - Geometri (5 soal)
+            {
+                id: 11,
+                subject: 'math',
+                text: 'Luas segitiga dengan alas 12 cm dan tinggi 8 cm adalah...',
+                options: ['48 cm²', '96 cm²', '20 cm²', '64 cm²'],
+                correct: 0,
+                explanation: 'Luas = ½ × alas × tinggi = ½ × 12 × 8 = 48 cm².'
+            },
+            {
+                id: 12,
+                subject: 'math',
+                text: 'Keliling persegi dengan sisi 15 cm adalah...',
+                options: ['30 cm', '45 cm', '60 cm', '225 cm'],
+                correct: 2,
+                explanation: 'Keliling = 4 × sisi = 4 × 15 = 60 cm.'
+            },
+            {
+                id: 13,
+                subject: 'math',
+                text: 'Volume kubus dengan rusuk 6 cm adalah...',
+                options: ['36 cm³', '216 cm³', '72 cm³', '18 cm³'],
+                correct: 1,
+                explanation: 'Volume = rusuk × rusuk × rusuk = 6 × 6 × 6 = 216 cm³.'
+            },
+            {
+                id: 14,
+                subject: 'math',
+                text: 'Luas lingkaran dengan jari-jari 7 cm adalah... (π = ²²/₇)',
+                options: ['44 cm²', '154 cm²', '88 cm²', '22 cm²'],
+                correct: 1,
+                explanation: 'Luas = π × r² = ²²/₇ × 7 × 7 = ²²/₇ × 49 = 154 cm².'
+            },
+            {
+                id: 15,
+                subject: 'math',
+                text: 'Keliling lingkaran dengan diameter 14 cm adalah... (π = ²²/₇)',
+                options: ['44 cm', '88 cm', '154 cm', '22 cm'],
+                correct: 0,
+                explanation: 'Keliling = π × diameter = ²²/₇ × 14 = 44 cm.'
+            },
+            // MATEMATIKA - Analisis Data (3 soal)
+            {
+                id: 16,
+                subject: 'math',
+                text: 'Data nilai: 70, 80, 85, 90, 85. Rata-ratanya adalah...',
+                options: ['80', '82', '85', '88'],
+                correct: 1,
+                explanation: 'Rata-rata = (70+80+85+90+85) ÷ 5 = 410 ÷ 5 = 82.'
+            },
+            {
+                id: 17,
+                subject: 'math',
+                text: 'Modus dari data: 5, 7, 6, 5, 8, 7, 5, 9 adalah...',
+                options: ['5', '6', '7', '8'],
+                correct: 0,
+                explanation: '5 muncul 3 kali, 7 muncul 2 kali, lainnya 1 kali. Modus = 5 (paling sering muncul).'
+            },
+            {
+                id: 18,
+                subject: 'math',
+                text: 'Median dari data: 12, 15, 18, 20, 25 adalah...',
+                options: ['15', '18', '20', '17,5'],
+                correct: 1,
+                explanation: 'Data sudah terurut. Jumlah data 5 (ganjil). Median = data tengah = 18.'
+            },
+            // MATEMATIKA - Rasio & Perbandingan (2 soal)
+            {
+                id: 19,
+                subject: 'math',
+                text: 'Skala peta 1:50.000. Jarak 4 cm di peta = ... km di sebenarnya',
+                options: ['0,2 km', '2 km', '20 km', '200 km'],
+                correct: 1,
+                explanation: 'Jarak sebenarnya = jarak peta × skala = 4 × 50.000 = 200.000 cm = 2 km (1 km = 100.000 cm).'
+            },
+            {
+                id: 20,
+                subject: 'math',
+                text: 'Perbandingan uang Ani : Budi = 3 : 5. Jika selisih uang mereka Rp40.000, maka uang Ani adalah...',
+                options: ['Rp60.000', 'Rp100.000', 'Rp40.000', 'Rp30.000'],
+                correct: 0,
+                explanation: 'Selisih perbandingan = 5-3=2 bagian. 1 bagian = 40.000 ÷ 2 = 20.000. Uang Ani = 3 × 20.000 = 60.000.'
+            },
+            // BAHASA INDONESIA - Pemahaman Teks (10 soal)
+            {
+                id: 21,
+                subject: 'indonesia',
+                text: 'Bacaan: "Minyak bumi merupakan sumber daya alam yang tidak dapat diperbarui. Pembentukannya memerlukan waktu jutaan tahun dari sisa-sisa tumbuhan dan hewan yang tertimbun di dalam bumi."<br><br>Informasi tersurat dalam teks adalah...',
+                options: [
+                    'Minyak bumi dapat dibuat dalam waktu singkat',
+                    'Minyak bumi berasal dari sisa tumbuhan dan hewan',
+                    'Minyak bumi mudah diperbarui',
+                    'Minyak bumi hanya digunakan untuk bahan bakar'
+                ],
+                correct: 1,
+                explanation: 'Informasi tersurat adalah informasi yang tertulis jelas dalam teks. Teks menyebutkan "dari sisa-sisa tumbuhan dan hewan".'
+            },
+            {
+                id: 22,
+                subject: 'indonesia',
+                text: 'Bacaan: "Setiap pagi, ibu pergi ke pasar untuk membeli kebutuhan sehari-hari. Ia selalu memilih sayuran segar dan buah-buahan yang baru dipetik."<br><br>Informasi tersirat dari bacaan adalah...',
+                options: [
+                    'Ibu pergi ke pasar setiap hari',
+                    'Ibu suka memasak',
+                    'Ibu memperhatikan kualitas makanan',
+                    'Pasar dekat dengan rumah'
+                ],
+                correct: 2,
+                explanation: 'Informasi tersirat dapat disimpulkan dari "memilih sayuran segar dan buah-buahan yang baru dipetik" yang menunjukkan perhatian pada kualitas.'
+            },
+            {
+                id: 23,
+                subject: 'indonesia',
+                text: '"Penebangan hutan secara liar mengakibatkan berbagai kerusakan lingkungan. Banjir dan tanah longsor sering terjadi karena hilangnya penahan air alami."<br><br>Ide pokok paragraf tersebut adalah...',
+                options: [
+                    'Manfaat hutan bagi manusia',
+                    'Penyebab banjir dan tanah longsor',
+                    'Dampak penebangan hutan liar',
+                    'Cara mencegah banjir'
+                ],
+                correct: 2,
+                explanation: 'Ide pokok adalah gagasan utama paragraf. Kalimat pertama membahas dampak penebangan hutan liar, kalimat kedua menjelaskannya.'
+            },
+            {
+                id: 24,
+                subject: 'indonesia',
+                text: '"Perpustakaan sekolah kami memiliki koleksi buku yang cukup lengkap. Selain buku pelajaran, tersedia juga ensiklopedia, novel, dan majalah. Setiap siswa dapat meminjam maksimal dua buku selama seminggu."<br><br>Simpulan yang tepat berdasarkan teks adalah...',
+                options: [
+                    'Perpustakaan hanya untuk guru',
+                    'Koleksi buku sangat terbatas',
+                    'Siswa dapat memanfaatkan perpustakaan',
+                    'Buku hanya boleh dibaca di tempat'
+                ],
+                correct: 2,
+                explanation: 'Simpulan didukung oleh informasi bahwa koleksi lengkap dan siswa dapat meminjam buku.'
+            },
+            {
+                id: 25,
+                subject: 'indonesia',
+                text: 'Kalimat manakah yang efektif?',
+                options: [
+                    'Dia pergi ke sekolah naik sepeda yang baru dibelinya kemarin',
+                    'Dia pergi ke sekolah dengan naik sepeda yang baru saja dibelinya kemarin',
+                    'Dia pergi ke sekolah dengan mengendarai sepeda yang baru dibelinya pada hari kemarin',
+                    'Dia pergi ke sekolah dengan cara naik sepeda yang baru saja ia beli pada hari kemarin'
+                ],
+                correct: 0,
+                explanation: 'Kalimat efektif adalah kalimat yang ringkas dan jelas tanpa pengulangan yang tidak perlu.'
+            },
+            {
+                id: 26,
+                subject: 'indonesia',
+                text: 'Manakah kalimat yang menggunakan ejaan yang benar?',
+                options: [
+                    'Ibu membeli sayur-sayuran di pasar tradisional',
+                    'Ibu membeli sayur sayuran dipasar tradisional',
+                    'Ibu membeli sayur-sayuran dipasar tradisional',
+                    'Ibu membeli sayur sayuran di pasar tradisional'
+                ],
+                correct: 0,
+                explanation: 'Ejaan yang benar: "sayur-sayuran" menggunakan tanda hubung, "di pasar" sebagai kata depan ditulis terpisah.'
+            },
+            {
+                id: 27,
+                subject: 'indonesia',
+                text: '"Semua siswa wajib mengikuti upacara bendera setiap hari Senin. Kegiatan ini bertujuan untuk menanamkan rasa cinta tanah air dan disiplin."<br><br>Tujuan kegiatan upacara bendera adalah...',
+                options: [
+                    'Mengisi waktu luang',
+                    'Menghormati kepala sekolah',
+                    'Menanamkan cinta tanah air dan disiplin',
+                    'Melatih baris berbaris'
+                ],
+                correct: 2,
+                explanation: 'Tujuan disebutkan secara eksplisit dalam kalimat kedua.'
+            },
+            {
+                id: 28,
+                subject: 'indonesia',
+                text: 'Manakah yang merupakan kalimat utama dalam paragraf?',
+                options: [
+                    'Kalimat pertama',
+                    'Kalimat terakhir',
+                    'Kalimat yang paling panjang',
+                    'Bisa di awal, tengah, atau akhir paragraf'
+                ],
+                correct: 3,
+                explanation: 'Kalimat utama bisa berada di awal (deduktif), akhir (induktif), atau tengah paragraf.'
+            },
+            {
+                id: 29,
+                subject: 'indonesia',
+                text: 'Bacaan: "Air sangat penting bagi kehidupan. Tanpa air, manusia, hewan, dan tumbuhan tidak dapat bertahan hidup. Oleh karena itu, kita harus menggunakan air dengan bijak."<br><br>Pertanyaan yang jawabannya ada dalam teks adalah...',
+                options: [
+                    'Berapa liter air yang dibutuhkan manusia per hari?',
+                    'Mengapa kita harus menggunakan air dengan bijak?',
+                    'Bagaimana cara menghemat air?',
+                    'Di mana sumber air terbesar di bumi?'
+                ],
+                correct: 1,
+                explanation: 'Jawaban "Mengapa kita harus menggunakan air dengan bijak?" ada dalam teks: karena air sangat penting bagi kehidupan.'
+            },
+            {
+                id: 30,
+                subject: 'indonesia',
+                text: 'Dialog: Rina: "Besok ada ulangan Matematika, ya?"<br>Andi: "Iya, aku belum belajar sama sekali."<br>Rina: "Lho, kenapa?"<br>Andi: "Kemarin aku sakit, jadi tidak bisa belajar."<br><br>Mengapa Andi belum belajar?',
+                options: [
+                    'Lupa ada ulangan',
+                    'Sudah pandai Matematika',
+                    'Sedang sakit kemarin',
+                    'Tidak mau belajar'
+                ],
+                correct: 2,
+                explanation: 'Dalam dialog, Andi menjelaskan "Kemarin aku sakit, jadi tidak bisa belajar."'
+            },
+            // BAHASA INDONESIA - Menyimpulkan & Mengevaluasi (5 soal)
+            {
+                id: 31,
+                subject: 'indonesia',
+                text: '"Hasil penelitian menunjukkan bahwa membaca dapat meningkatkan kecerdasan. Orang yang rutin membaca memiliki kosakata yang lebih kaya dan kemampuan berpikir yang lebih baik."<br><br>Simpulan paragraf tersebut adalah...',
+                options: [
+                    'Membaca hanya untuk hiburan',
+                    'Membaca memiliki banyak manfaat',
+                    'Hanya orang pintar yang suka membaca',
+                    'Membaca membuang waktu'
+                ],
+                correct: 1,
+                explanation: 'Paragraf menjelaskan manfaat membaca: meningkatkan kecerdasan, kosakata, dan kemampuan berpikir.'
+            },
+            {
+                id: 32,
+                subject: 'indonesia',
+                text: 'Manakah pernyataan yang merupakan fakta?',
+                options: [
+                    'Matematika adalah pelajaran yang paling sulit',
+                    'Indonesia merdeka pada 17 Agustus 1945',
+                    'Es krim lebih enak daripada puding',
+                    'Sepatu itu sangat bagus'
+                ],
+                correct: 1,
+                explanation: 'Fakta adalah pernyataan yang dapat dibuktikan kebenarannya. Tanggal kemerdekaan Indonesia adalah fakta sejarah.'
+            },
+            {
+                id: 33,
+                subject: 'indonesia',
+                text: '"Recycling atau daur ulang adalah proses mengubah sampah menjadi bahan baru yang bermanfaat. Dengan daur ulang, kita dapat mengurangi jumlah sampah dan menghemat sumber daya alam."<br><br>Teks tersebut bertujuan untuk...',
+                options: [
+                    'Menghibur pembaca',
+                    'Menceritakan pengalaman',
+                    'Memberikan informasi',
+                    'Meyakinkan pembaca'
+                ],
+                correct: 2,
+                explanation: 'Teks menjelaskan pengertian dan manfaat daur ulang, sehingga bertujuan memberikan informasi.'
+            },
+            {
+                id: 34,
+                subject: 'indonesia',
+                text: 'Manakah kalimat yang berupa opini?',
+                options: [
+                    'Air mendidih pada suhu 100°C',
+                    'Bumi mengelilingi matahari',
+                    'Bunga mawar berwarna merah',
+                    'Kucing adalah hewan yang paling lucu'
+                ],
+                correct: 3,
+                explanation: 'Opini adalah pendapat pribadi yang tidak dapat dibuktikan kebenarannya secara objektif. "Paling lucu" adalah penilaian subjektif.'
+            },
+            {
+                id: 35,
+                subject: 'indonesia',
+                text: 'Jika paragraf membahas "manfaat olahraga bagi kesehatan", kalimat yang tidak relevan adalah...',
+                options: [
+                    'Olahraga membuat tubuh bugar',
+                    'Olahraga mengurangi risiko penyakit',
+                    'Olahraga meningkatkan kekuatan otot',
+                    'Olahraga memerlukan sepatu yang mahal'
+                ],
+                correct: 3,
+                explanation: 'Kalimat tentang harga sepatu tidak relevan dengan manfaat olahraga bagi kesehatan.'
+            },
+            // BAHASA INDONESIA - Struktur Bahasa (5 soal)
+            {
+                id: 36,
+                subject: 'indonesia',
+                text: 'Perbaikan kalimat: "Dia pergi kepasar membeli sayur-mayur"',
+                options: [
+                    'Dia pergi ke pasar membeli sayur-mayur',
+                    'Dia pergi kepasar membeli sayur mayur',
+                    'Dia pergi ke-pasar membeli sayur-mayur',
+                    'Dia pergi ke pasar membeli sayur mayur'
+                ],
+                correct: 0,
+                explanation: '"ke pasar" sebagai kata depan ditulis terpisah, "sayur-mayur" menggunakan tanda hubung.'
+            },
+            {
+                id: 37,
+                subject: 'indonesia',
+                text: 'Kalimat manakah yang menggunakan tanda baca dengan benar?',
+                options: [
+                    'Ayah membeli: apel, jeruk, dan mangga.',
+                    'Ayah membeli apel, jeruk dan mangga.',
+                    'Ayah membeli apel, jeruk, dan mangga.',
+                    'Ayah membeli; apel, jeruk, dan mangga.'
+                ],
+                correct: 2,
+                explanation: 'Dalam enumerasi, sebelum kata "dan" tetap menggunakan koma (koma Oxford).'
+            },
+            {
+                id: 38,
+                subject: 'indonesia',
+                text: 'Manakah yang merupakan kalimat lengkap?',
+                options: [
+                    'Di dalam kelas yang luas itu',
+                    'Siswa-siswa sedang belajar dengan tekun',
+                    'Ketika bel berbunyi',
+                    'Buku-buku di atas meja'
+                ],
+                correct: 1,
+                explanation: 'Kalimat lengkap memiliki subjek ("Siswa-siswa") dan predikat ("sedang belajar").'
+            },
+            {
+                id: 39,
+                subject: 'indonesia',
+                text: 'Urutan kalimat yang tepat untuk membentuk paragraf padu:<br>1) Akhirnya, mereka memenangkan pertandingan itu.<br>2) Tim sepak bola sekolah kami berlatih dengan giat.<br>3) Kemenangan ini merupakan hasil kerja keras mereka.<br>4) Seminggu kemudian, mereka bertanding melawan tim sekolah lain.',
+                options: [
+                    '2-4-1-3',
+                    '4-2-1-3',
+                    '2-1-4-3',
+                    '1-2-3-4'
+                ],
+                correct: 0,
+                explanation: 'Urutan logis: berlatih (2), bertanding (4), menang (1), kesimpulan (3).'
+            },
+            {
+                id: 40,
+                subject: 'indonesia',
+                text: 'Manakah kata yang penulisannya benar?',
+                options: [
+                    'sistim',
+                    'jadual',
+                    'apotik',
+                    'telepon'
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: 'Menurut KBBI, penulisan yang benar adalah: sistem (bukan sistim), jadwal (bukan jadual), apotek (bukan apotik), telepon (sudah benar).'
+            }
+        ];
+
+        // ===============================
+        // VARIABEL GLOBAL
+        // ===============================
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let score = {
+            correct: 0,
+            wrong: 0,
+            mathCorrect: 0,
+            indonesiaCorrect: 0,
+            mathTotal: questions.filter(q => q.subject === 'math').length,
+            indonesiaTotal: questions.filter(q => q.subject === 'indonesia').length
+        };
+
+        // ===============================
+        // FUNGSI UTAMA
+        // ===============================
+
+        // Inisialisasi aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTabs();
+            loadQuestion(currentQuestionIndex);
+            updateScoreDisplay();
+            
+            // Event listeners
+            document.getElementById('prevBtn').addEventListener('click', prevQuestion);
+            document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+            document.getElementById('submitBtn').addEventListener('click', submitAnswer);
+            document.getElementById('restartBtn').addEventListener('click', restartTest);
+            
+            console.log('TKA Platform siap digunakan! Total soal:', questions.length);
+        });
+
+        // Tab navigation
+        function initializeTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    
+                    // Update active tab button
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show selected tab content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === tabId) {
+                            content.classList.add('active');
+                        }
+                    });
+                    
+                    // Jika pindah ke tab nilai, hitung ulang
+                    if (tabId === 'nilai') {
+                        calculateFinalScore();
+                    }
+                });
+            });
+        }
+
+        // Load question
+        function loadQuestion(index) {
+            const question = questions[index];
+            const container = document.getElementById('questionContainer');
+            
+            // Update question number display
+            document.getElementById('currentQuestion').textContent = index + 1;
+            
+            // Create question HTML
+            let optionsHTML = '';
+            question.options.forEach((option, i) => {
+                const isSelected = userAnswers[index] === i;
+                const optionClass = isSelected ? 'option selected' : 'option';
+                
+                optionsHTML += `
+                    <div class="option ${optionClass}" data-index="${i}" onclick="selectOption(${i})">
+                        <div class="option-label">${String.fromCharCode(65 + i)}</div>
+                        <div class="option-text">${option}</div>
+                    </div>
+                `;
+            });
+            
+            // Determine subject tag
+            const subjectName = question.subject === 'math' ? 'Matematika' : 'Bahasa Indonesia';
+            const subjectClass = question.subject === 'math' ? 'math' : 'indonesia';
+            
+            container.innerHTML = `
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">Soal ${question.id}</div>
+                        <div class="subject-tag ${subjectClass}">${subjectName}</div>
+                    </div>
+                    
+                    <div class="question-text">${question.text}</div>
+                    
+                    <div class="options-container">
+                        ${optionsHTML}
+                    </div>
+                    
+                    <div id="explanationBox-${index}" class="explanation-box">
+                        <div class="explanation-title">
+                            <i class="fas fa-info-circle"></i> Pembahasan
+                        </div>
+                        <p id="explanationText-${index}"></p>
+                    </div>
+                </div>
+            `;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === questions.length - 1;
+            
+            // Load explanation if already answered
+            if (userAnswers[index] !== null) {
+                showExplanation(index);
+            }
+        }
+
+        // Select option
+        function selectOption(optionIndex) {
+            const currentQuestion = questions[currentQuestionIndex];
+            const options = document.querySelectorAll('.option');
+            
+            // Remove previous selection
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selection to clicked option
+            options[optionIndex].classList.add('selected');
+            
+            // Store answer
+            userAnswers[currentQuestionIndex] = optionIndex;
+            
+            // Enable submit button
+            document.getElementById('submitBtn').disabled = false;
+        }
+
+        // Submit answer
+        function submitAnswer() {
+            const question = questions[currentQuestionIndex];
+            const userAnswer = userAnswers[currentQuestionIndex];
+            
+            if (userAnswer === null) {
+                alert('Pilih jawaban terlebih dahulu!');
+                return;
+            }
+            
+            // Show explanation
+            showExplanation(currentQuestionIndex);
+            
+            // Update score
+            if (userAnswer === question.correct) {
+                score.correct++;
+                if (question.subject === 'math') {
+                    score.mathCorrect++;
+                } else {
+                    score.indonesiaCorrect++;
+                }
+            } else {
+                score.wrong++;
+            }
+            
+            // Update display
+            updateScoreDisplay();
+            
+            // Disable submit button
+            document.getElementById('submitBtn').disabled = true;
+            
+            // Highlight correct/incorrect answers
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                if (i === question.correct) {
+                    opt.classList.add('correct');
+                } else if (i === userAnswer && i !== question.correct) {
+                    opt.classList.add('incorrect');
+                }
+                opt.style.cursor = 'default'; // Disable further clicks
+            });
+        }
+
+        // Show explanation
+        function showExplanation(index) {
+            const question = questions[index];
+            const explanationBox = document.getElementById(`explanationBox-${index}`);
+            const explanationText = document.getElementById(`explanationText-${index}`);
+            
+            explanationText.innerHTML = `
+                <strong>Jawaban: ${String.fromCharCode(65 + question.correct)}. ${question.options[question.correct]}</strong><br><br>
+                ${question.explanation}
+            `;
+            
+            explanationBox.classList.add('show');
+        }
+
+        // Navigation functions
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+        }
+
+        // Update score display
+        function updateScoreDisplay() {
+            document.getElementById('scoreCorrect').textContent = score.correct;
+            document.getElementById('scoreWrong').textContent = score.wrong;
+        }
+
+        // Calculate final score
+        function calculateFinalScore() {
+            const totalQuestions = questions.length;
+            const correctAnswers = score.correct;
+            const accuracy = totalQuestions > 0 ? Math.round((correctAnswers / totalQuestions) * 100) : 0;
+            const finalScore = Math.round((correctAnswers / totalQuestions) * 100);
+            
+            // Update score display
+            document.getElementById('finalScore').textContent = finalScore;
+            document.getElementById('mathScore').textContent = `${score.mathCorrect}/${score.mathTotal}`;
+            document.getElementById('indonesiaScore').textContent = `${score.indonesiaCorrect}/${score.indonesiaTotal}`;
+            document.getElementById('totalCorrect').textContent = correctAnswers;
+            document.getElementById('accuracy').textContent = `${accuracy}%`;
+            
+            // Generate recommendations
+            generateRecommendations();
+        }
+
+        // Generate learning recommendations
+        function generateRecommendations() {
+            const recommendationDiv = document.getElementById('recommendation');
+            let recommendations = [];
+            
+            // Analyze math performance
+            const mathPercentage = (score.mathCorrect / score.mathTotal) * 100;
+            if (mathPercentage < 60) {
+                recommendations.push('• Perbanyak latihan soal Matematika, khususnya pada materi bilangan dan geometri');
+                recommendations.push('• Pelajari kembali konsep dasar pecahan, desimal, dan operasi hitung');
+            } else if (mathPercentage < 80) {
+                recommendations.push('• Tingkatkan pemahaman pada soal cerita Matematika');
+                recommendations.push('• Perhatikan ketelitian dalam perhitungan');
+            } else {
+                recommendations.push('• Pertahankan kemampuan Matematika yang sudah baik');
+                recommendations.push('• Coba soal dengan tingkat kesulitan lebih tinggi');
+            }
+            
+            // Analyze Indonesian performance
+            const indonesiaPercentage = (score.indonesiaCorrect / score.indonesiaTotal) * 100;
+            if (indonesiaPercentage < 60) {
+                recommendations.push('• Perbanyak membaca teks berbagai jenis untuk meningkatkan pemahaman bacaan');
+                recommendations.push('• Latihan menemukan ide pokok dan informasi tersirat');
+            } else if (indonesiaPercentage < 80) {
+                recommendations.push('• Tingkatkan kemampuan menyimpulkan dan mengevaluasi teks');
+                recommendations.push('• Perhatikan penggunaan ejaan dan struktur kalimat');
+            } else {
+                recommendations.push('• Kemampuan Bahasa Indonesia sudah sangat baik');
+                recommendations.push('• Perluas kosakata dengan membaca buku yang lebih beragam');
+            }
+            
+            // General recommendations
+            if (score.correct < questions.length * 0.6) {
+                recommendations.push('• Alokasikan waktu belajar minimal 1 jam per hari');
+                recommendations.push('• Buat jadwal belajar yang konsisten');
+                recommendations.push('• Gunakan teknik belajar aktif: buat ringkasan, ajarkan ke orang lain');
+            }
+            
+            recommendationDiv.innerHTML = recommendations.join('<br>');
+        }
+
+        // Restart test
+        function restartTest() {
+            // Reset variables
+            currentQuestionIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            score = {
+                correct: 0,
+                wrong: 0,
+                mathCorrect: 0,
+                indonesiaCorrect: 0,
+                mathTotal: questions.filter(q => q.subject === 'math').length,
+                indonesiaTotal: questions.filter(q => q.subject === 'indonesia').length
+            };
+            
+            // Reset displays
+            updateScoreDisplay();
+            
+            // Go to first question
+            loadQuestion(currentQuestionIndex);
+            
+            // Switch to latihan tab
+            document.querySelector('[data-tab="latihan"]').click();
+            
+            alert('Latihan telah direset! Silakan mulai dari soal pertama.');
+        }
+
+        // Export functions to global scope
+        window.selectOption = selectOption;
+    </script>
+</body>
+</html>
